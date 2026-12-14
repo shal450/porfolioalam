@@ -20,6 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Firebase authentication
+
+The sign-in, account creation, and password reset forms use Firebase Authentication's email/password provider.
+
+1. Create a Firebase project, enable **Email/Password** under Authentication → Sign-in method, and enable email-enumeration protection.
+2. Add `localhost` and your deployed domain under Authentication → Settings → Authorized domains.
+3. Copy `.env.example` to `.env.local` and set `FIREBASE_WEB_API_KEY` to the Web API key from your Firebase project settings, plus `ADMIN_EMAIL` to the address that should reach the admin dashboard.
+4. Restart the development server. The forms are available at `/connexion`, `/inscription`, and `/mot-de-passe-oublie`.
+
+The API key is read by server routes, and the Firebase refresh token is stored in an HTTP-only cookie. Password reset links are sent by Firebase.
+
+## Admin dashboard
+
+`/tableau-de-bord` is reserved for administrators. An account is an administrator when its e-mail matches `ADMIN_EMAIL` (comma-separated list allowed). Non-admins are redirected to the public site, and the dashboard link only appears for admins in the account area. Create the account first with `/inscription` using that address, then sign in at `/connexion`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
