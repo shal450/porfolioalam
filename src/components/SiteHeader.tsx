@@ -18,9 +18,9 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <Link className="brand" href="/" aria-label="ALAMA BALLONDONA SHALOM, accueil">
+        <Link className="brand" href="/" aria-label="ALAMA BALONDONA SHALOM, accueil">
           <ProfileMark />
-          <span className="brand-name">ALAMA BALLONDONA<br /><strong>SHALOM</strong></span>
+          <span className="brand-name">ALAMA BALONDONA<br /><strong>SHALOM</strong></span>
         </Link>
         <Suspense
           fallback={

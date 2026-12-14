@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import MobileTabBar from "../components/MobileTabBar";
+import PageTransition from "../components/PageTransition";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import "./globals.css";
@@ -16,9 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ALAMA BALLONDONA SHALOM | Ingénieur logiciel",
+  title: "ALAMA BALONDONA SHALOM | Ingénieur logiciel",
   description:
-    "Portfolio d'ALAMA BALLONDONA SHALOM, ingénieur de travaux informatiques en génie logiciel.",
+    "Portfolio d'ALAMA BALONDONA SHALOM, ingénieur de travaux informatiques en génie logiciel.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SiteFooter />
         <MobileTabBar />
+        <Suspense fallback={null}>
+          <PageTransition />
+        </Suspense>
       </body>
     </html>
   );

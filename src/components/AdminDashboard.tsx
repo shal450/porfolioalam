@@ -109,7 +109,7 @@ const showcaseCategories: Record<ShowcaseTarget, string[]> = {
 
 const seedStore: Store = {
   hero: {
-    title: "ALAMA BALLONDONA SHALOM",
+    title: "ALAMA BALONDONA SHALOM",
     role: "Ingénieur de travaux informatiques",
     intro:
       "Je conçois des solutions informatiques utiles, des interfaces soignées et des applications adaptées aux besoins des utilisateurs.",

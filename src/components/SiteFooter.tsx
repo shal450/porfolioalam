@@ -18,7 +18,7 @@ export default function SiteFooter() {
           <div className="footer-about">
             <Link className="brand footer-brand" href="/">
               <ProfileMark />
-              <span className="brand-name">ALAMA BALLONDONA<br /><strong>SHALOM</strong></span>
+              <span className="brand-name">ALAMA BALONDONA<br /><strong>SHALOM</strong></span>
             </Link>
             <p>
               Ingénieur de travaux informatiques en génie logiciel, je crée
@@ -54,7 +54,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 ALAMA BALLONDONA SHALOM. Tous droits réservés.</p>
+          <p>© 2026 ALAMA BALONDONA SHALOM. Tous droits réservés.</p>
           <Link href="/">Retour à l’accueil <span aria-hidden="true">↑</span></Link>
         </div>
       </div>

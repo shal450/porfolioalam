@@ -1,7 +1,7 @@
 import AdminDashboard from "../../components/AdminDashboard";
 
 export const metadata = {
-  title: "Tableau de bord | ALAMA BALLONDONA SHALOM",
+  title: "Tableau de bord | ALAMA BALONDONA SHALOM",
   description: "Espace administrateur du portfolio.",
 };
 

@@ -1,4 +1,4 @@
-# Portfolio ALAMA BALLONDONA SHALOM
+# Portfolio ALAMA BALONDONA SHALOM
 
 **Status**: Approved
 **Created**: 2026-12-12
@@ -10,7 +10,7 @@
 | --- | --- |
 | App Type | Frontend only |
 | User | Recruteurs, collaborateurs et personnes intéressées |
-| Primary Goal | Présenter le profil, les compétences, les formations, les expériences et les projets d'ALAMA BALLONDONA SHALOM |
+| Primary Goal | Présenter le profil, les compétences, les formations, les expériences et les projets d'ALAMA BALONDONA SHALOM |
 | Language | Français |
 | Privacy | Aucun téléphone ni email public sans autorisation explicite |
 
@@ -18,7 +18,7 @@
 
 | Key | Value |
 | --- | --- |
-| Candidate | ALAMA BALLONDONA SHALOM |
+| Candidate | ALAMA BALONDONA SHALOM |
 | Role | Ingénieur de Travaux Informatiques en Génie Logiciel |
 | Navigation | Nom, Accueil, À propos, Design, Application, Site web, Contact, Se connecter |
 | Framework | Next.js with TypeScript |

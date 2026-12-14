@@ -102,7 +102,7 @@ export default function Home() {
               <div className="hero-dots" aria-hidden="true">
                 <span /><span /><span /><span /><span />
               </div>
-              <h1>ALAMA BALLONDONA <em>SHALOM</em></h1>
+              <h1>ALAMA BALONDONA <em>SHALOM</em></h1>
               <p className="hero-role">Ingénieur de travaux informatiques</p>
               <p className="hero-intro">Je conçois des solutions informatiques utiles, des interfaces soignées et des applications adaptées aux besoins des utilisateurs.</p>
               <div className="hero-actions">
@@ -115,7 +115,7 @@ export default function Home() {
               <Image
                 className="hero-portrait"
                 src="/1796220736321.png"
-                alt="Portrait d’ALAMA BALLONDONA SHALOM"
+                alt="Portrait d’ALAMA BALONDONA SHALOM"
                 fill
                 sizes="(max-width: 760px) 90vw, 48vw"
                 preload
