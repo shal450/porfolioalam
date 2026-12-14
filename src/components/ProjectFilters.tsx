@@ -1,5 +1,8 @@
 "use client";
 
+import { projectMessages } from "../lib/messages/projects";
+import { useT } from "../lib/i18n";
+
 export type ProjectSortOption = { value: string; label: string };
 export type ProjectSortOrder = "asc" | "desc";
 
@@ -28,7 +31,7 @@ export default function ProjectFilters({
   onSortChange,
   order,
   onOrderChange,
-  searchPlaceholder = "Rechercher un projet…",
+  searchPlaceholder,
 }: {
   query: string;
   onQueryChange: (value: string) => void;
@@ -42,15 +45,18 @@ export default function ProjectFilters({
   onOrderChange: (value: ProjectSortOrder) => void;
   searchPlaceholder?: string;
 }) {
+  const t = useT(projectMessages);
+  const placeholder = searchPlaceholder ?? t("projects.searchProject");
+
   return (
     <div className="project-filters">
       <label className="project-filter-field">
-        <span className="project-filter-label">Recherche :</span>
+        <span className="project-filter-label">{t("projects.search")}</span>
         <span className="project-filter-input-wrap">
           <input
             className="project-filter-input"
             type="search"
-            placeholder={searchPlaceholder}
+            placeholder={placeholder}
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
           />
@@ -59,13 +65,13 @@ export default function ProjectFilters({
       </label>
 
       <label className="project-filter-field">
-        <span className="project-filter-label">Catégorie :</span>
+        <span className="project-filter-label">{t("projects.category")}</span>
         <select
           className="project-filter-select"
           value={category}
           onChange={(event) => onCategoryChange(event.target.value)}
         >
-          <option value="">Choisir une catégorie</option>
+          <option value="">{t("projects.chooseCategory")}</option>
           {categoryOptions.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -75,7 +81,7 @@ export default function ProjectFilters({
       </label>
 
       <label className="project-filter-field">
-        <span className="project-filter-label">Trier par :</span>
+        <span className="project-filter-label">{t("projects.sortBy")}</span>
         <select
           className="project-filter-select"
           value={sort}
@@ -90,14 +96,14 @@ export default function ProjectFilters({
       </label>
 
       <label className="project-filter-field">
-        <span className="project-filter-label">Ordre :</span>
+        <span className="project-filter-label">{t("projects.order")}</span>
         <select
           className="project-filter-select"
           value={order}
           onChange={(event) => onOrderChange(event.target.value as ProjectSortOrder)}
         >
-          <option value="asc">Ordre croissant</option>
-          <option value="desc">Ordre décroissant</option>
+          <option value="asc">{t("projects.orderAsc")}</option>
+          <option value="desc">{t("projects.orderDesc")}</option>
         </select>
       </label>
     </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "../lib/i18n";
+import { homeMessages } from "../lib/messages/home";
 
 export type Testimonial = {
   name: string;
@@ -20,12 +22,14 @@ function ArrowIcon() {
 }
 
 function TestimonialAvatar({ name, variant }: { name: string; variant: 1 | 2 | 3 }) {
+  const t = useT(homeMessages);
+
   return (
     <svg
       className={`testimonial-avatar testimonial-avatar-${variant}`}
       viewBox="0 0 96 96"
       role="img"
-      aria-label={`Avatar illustré de ${name}`}
+      aria-label={t("home.avatarAria", { name })}
     >
       <circle className="testimonial-avatar-background" cx="48" cy="48" r="48" />
       <path className="testimonial-avatar-body" d="M12 96c2-21 15-32 36-32s34 11 36 32" />
@@ -40,6 +44,7 @@ function TestimonialAvatar({ name, variant }: { name: string; variant: 1 | 2 | 3
 }
 
 export default function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+  const t = useT(homeMessages);
   const [expanded, setExpanded] = useState(false);
   const detailsId = `testimonial-details-${testimonial.avatar}`;
 
@@ -55,7 +60,7 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
       <div
         className="testimonial-rating"
         role="img"
-        aria-label={`${testimonial.rating} étoiles sur 5`}
+        aria-label={t("home.ratingAria", { rating: testimonial.rating })}
       >
         {Array.from({ length: 5 }, (_, index) => (
           <span className={index < testimonial.rating ? "is-filled" : ""} key={index}>
@@ -76,7 +81,7 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
         aria-controls={detailsId}
         onClick={() => setExpanded((current) => !current)}
       >
-        {expanded ? "Lire moins" : "Lire plus"}
+        {expanded ? t("home.readLess") : t("home.readMore")}
         <ArrowIcon />
       </button>
     </article>

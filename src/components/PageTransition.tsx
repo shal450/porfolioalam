@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../lib/i18n";
+import { siteMessages } from "../lib/messages/site";
 
 const MIN_VISIBLE_MS = 900;
 const MAX_VISIBLE_MS = 6000;
 
 export default function PageTransition() {
   const pathname = usePathname();
+  const t = useT(siteMessages);
   const [active, setActive] = useState(false);
   const startedAt = useRef(0);
 
@@ -60,7 +63,7 @@ export default function PageTransition() {
             <Image src="/1796220736321.png" alt="" width={96} height={96} sizes="96px" />
           </span>
         </span>
-        <p className="page-transition-label">Ouverture de la page</p>
+        <p className="page-transition-label">{t("transition.loading")}</p>
         <span className="page-transition-bar" />
       </div>
     </div>

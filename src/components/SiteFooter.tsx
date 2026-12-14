@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useT } from "../lib/i18n";
+import { siteMessages } from "../lib/messages/site";
 import ProfileMark from "./ProfileMark";
 import SocialLinks from "./SocialLinks";
 
@@ -10,7 +14,16 @@ function ArrowIcon() {
   );
 }
 
+const exploreLinks = [
+  { key: "nav.about", href: "/a-propos" },
+  { key: "nav.design", href: "/design" },
+  { key: "nav.application", href: "/application" },
+  { key: "nav.website", href: "/site-web" },
+];
+
 export default function SiteFooter() {
+  const t = useT(siteMessages);
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -20,42 +33,38 @@ export default function SiteFooter() {
               <ProfileMark />
               <span className="brand-name">ALAMA BALONDONA<br /><strong>SHALOM</strong></span>
             </Link>
-            <p>
-              Ingénieur de travaux informatiques en génie logiciel, je crée
-              des expériences numériques utiles, soignées et accessibles.
-            </p>
+            <p>{t("footer.intro")}</p>
           </div>
 
-          <nav className="footer-column" aria-label="Explorer le portfolio">
-            <h2>Explorer</h2>
-            <Link href="/a-propos">À propos</Link>
-            <Link href="/design">Design</Link>
-            <Link href="/application">Application</Link>
-            <Link href="/site-web">Site web</Link>
+          <nav className="footer-column" aria-label={t("footer.exploreLabel")}>
+            <h2>{t("footer.explore")}</h2>
+            {exploreLinks.map((item) => (
+              <Link href={item.href} key={item.href}>{t(item.key)}</Link>
+            ))}
           </nav>
 
           <div className="footer-column">
-            <h2>Contact</h2>
-            <p>Pour une collaboration ou une opportunité, écrivez-moi via le formulaire.</p>
-            <Link className="footer-contact-link" href="/contact">Accéder au formulaire <ArrowIcon /></Link>
-            <small>Formulaire de démonstration, non connecté.</small>
+            <h2>{t("footer.contact")}</h2>
+            <p>{t("footer.contactText")}</p>
+            <Link className="footer-contact-link" href="/contact">{t("footer.contactForm")} <ArrowIcon /></Link>
+            <small>{t("footer.contactDemo")}</small>
           </div>
 
           <div className="footer-column footer-socials">
-            <h2>Mes réseaux</h2>
+            <h2>{t("footer.socials")}</h2>
             <SocialLinks className="social-links-footer" />
           </div>
 
           <div className="footer-column footer-legal">
-            <h2>Informations</h2>
-            <p>Les liens partagés ici ouvrent mes profils publics. Ce portfolio ne conserve aucune donnée.</p>
-            <Link href="/contact">Me contacter</Link>
+            <h2>{t("footer.info")}</h2>
+            <p>{t("footer.infoText")}</p>
+            <Link href="/contact">{t("footer.contactMe")}</Link>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 ALAMA BALONDONA SHALOM. Tous droits réservés.</p>
-          <Link href="/">Retour à l’accueil <span aria-hidden="true">↑</span></Link>
+          <p>{t("footer.rights")}</p>
+          <Link href="/">{t("footer.backHome")} <span aria-hidden="true">↑</span></Link>
         </div>
       </div>
     </footer>

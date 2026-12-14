@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { useT } from "../lib/i18n";
+import { contactMessages } from "../lib/messages/contact";
 
 function ArrowIcon() {
   return (
@@ -21,6 +23,7 @@ function MailIcon() {
 }
 
 export default function ContactForm({ showHeader = false }: { showHeader?: boolean }) {
+  const t = useT(contactMessages);
   const [sent, setSent] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,16 +39,16 @@ export default function ContactForm({ showHeader = false }: { showHeader?: boole
             <MailIcon />
           </span>
           <div className="contact-form-heading">
-            <h2>Envoyer un message</h2>
-            <p>Je réponds généralement sous 24 à 48 h.</p>
+            <h2>{t("contactForm.headTitle")}</h2>
+            <p>{t("contactForm.headNote")}</p>
           </div>
         </div>
       )}
-      <label>Nom<input name="name" type="text" required placeholder="Votre nom" /></label>
-      <label>Objet<input name="subject" type="text" required placeholder="Sujet de votre message" /></label>
-      <label>Message<textarea name="message" required rows={5} placeholder="Votre message" /></label>
-      <button className="button button-primary" type="submit">Envoyer le message <ArrowIcon /></button>
-      {sent && <p className="form-status" role="status">Merci. Ce formulaire est une démonstration et aucun message n&apos;a été transmis.</p>}
+      <label>{t("contactForm.name")}<input name="name" type="text" required placeholder={t("contactForm.namePlaceholder")} /></label>
+      <label>{t("contactForm.subject")}<input name="subject" type="text" required placeholder={t("contactForm.subjectPlaceholder")} /></label>
+      <label>{t("contactForm.message")}<textarea name="message" required rows={5} placeholder={t("contactForm.messagePlaceholder")} /></label>
+      <button className="button button-primary" type="submit">{t("contactForm.submit")} <ArrowIcon /></button>
+      {sent && <p className="form-status" role="status">{t("contactForm.sent")}</p>}
     </form>
   );
 }

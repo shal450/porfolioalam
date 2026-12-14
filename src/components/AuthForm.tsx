@@ -5,16 +5,24 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import ProfileMark from "./ProfileMark";
+import { useT } from "../lib/i18n";
+import { authMessages } from "../lib/messages/auth";
 
 type AuthMode = "login" | "register" | "reset";
 type UserRole = "admin" | "client";
 type AuthResponse = { email?: string | null; role?: UserRole | null; message?: string };
+type Translator = (key: string, vars?: Record<string, string | number>) => string;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-async function requestAuthApi(path: string, method: "GET" | "POST", payload?: object) {
+async function requestAuthApi(
+  path: string,
+  method: "GET" | "POST",
+  payload: object | undefined,
+  t: Translator,
+) {
   const response = await fetch(path, {
     method,
     headers: payload ? { "Content-Type": "application/json" } : undefined,
@@ -26,22 +34,23 @@ async function requestAuthApi(path: string, method: "GET" | "POST", payload?: ob
   try {
     data = await response.json();
   } catch (error) {
-    if (error instanceof SyntaxError) throw new Error("Le serveur a renvoyé une réponse invalide.");
+    if (error instanceof SyntaxError) throw new Error(t("auth.errorInvalid"));
     throw error;
   }
 
-  if (!isRecord(data)) throw new Error("Le serveur a renvoyé une réponse invalide.");
+  if (!isRecord(data)) throw new Error(t("auth.errorInvalid"));
 
   const result: AuthResponse = {
     email: typeof data.email === "string" || data.email === null ? data.email : undefined,
     role: data.role === "admin" || data.role === "client" ? data.role : null,
     message: typeof data.message === "string" ? data.message : undefined,
   };
-  if (!response.ok) throw new Error(result.message ?? "La demande n’a pas abouti. Réessaie.");
+  if (!response.ok) throw new Error(result.message ?? t("auth.errorRequest"));
   return result;
 }
 
 export default function AuthForm({ mode }: { mode: AuthMode }) {
+  const t = useT(authMessages);
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -54,7 +63,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
     if (mode !== "login") return;
 
     let active = true;
-    requestAuthApi("/api/auth/session", "GET")
+    requestAuthApi("/api/auth/session", "GET", undefined, t)
       .then((result) => {
         if (active && result.email) {
           setSignedInEmail(result.email);
@@ -65,7 +74,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
       .catch((cause: unknown) => {
         if (!active) return;
         if (cause instanceof TypeError) {
-          setError("Impossible de joindre le serveur. Vérifie ta connexion.");
+          setError(t("auth.errorServer"));
         } else if (cause instanceof Error) {
           setError(cause.message);
         } else {
@@ -76,7 +85,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
     return () => {
       active = false;
     };
-  }, [mode]);
+  }, [mode, t]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,7 +96,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
     const password = String(formData.get("password") ?? "");
 
     if (mode === "register" && password !== formData.get("confirmPassword")) {
-      setError("Les mots de passe ne correspondent pas.");
+      setError(t("auth.errorPassword"));
       return;
     }
 
@@ -101,10 +110,10 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
             : "/api/auth/reset-password";
       const payload =
         mode === "reset" ? { email } : { email, password };
-      const result = await requestAuthApi(path, "POST", payload);
+      const result = await requestAuthApi(path, "POST", payload, t);
 
       if (mode === "reset") {
-        setNotice(result.message ?? "Vérifie ta boîte e-mail pour les prochaines étapes.");
+        setNotice(result.message ?? t("auth.noticeReset"));
       } else {
         setSignedInEmail(result.email ?? email);
         setRole(result.role ?? null);
@@ -113,11 +122,11 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
           router.replace("/tableau-de-bord");
           return;
         }
-        setNotice(mode === "register" ? "Ton compte a été créé." : "Connexion réussie.");
+        setNotice(mode === "register" ? t("auth.noticeRegistered") : t("auth.noticeLogin"));
       }
     } catch (cause: unknown) {
       if (cause instanceof TypeError) {
-        setError("Impossible de joindre le serveur. Vérifie ta connexion.");
+        setError(t("auth.errorServer"));
       } else if (cause instanceof Error) {
         setError(cause.message);
       } else {
@@ -132,14 +141,14 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
     setBusy(true);
     setError("");
     try {
-      await requestAuthApi("/api/auth/logout", "POST", {});
+      await requestAuthApi("/api/auth/logout", "POST", {}, t);
       setAuthenticated(false);
       setSignedInEmail("");
       setRole(null);
-      setNotice("Tu es déconnecté.");
+      setNotice(t("auth.noticeLogout"));
     } catch (cause: unknown) {
       if (cause instanceof TypeError) {
-        setError("Impossible de joindre le serveur. Vérifie ta connexion.");
+        setError(t("auth.errorServer"));
       } else if (cause instanceof Error) {
         setError(cause.message);
       } else {
@@ -151,24 +160,24 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   }
 
   const title =
-    mode === "login" ? "Connexion" : mode === "register" ? "Créer un compte" : "Mot de passe oublié";
+    mode === "login" ? t("auth.loginTitle") : mode === "register" ? t("auth.registerTitle") : t("auth.resetTitle");
   const description =
     mode === "login"
-      ? "Connecte-toi à ton espace personnel."
+      ? t("auth.loginDesc")
       : mode === "register"
-        ? "Crée ton espace personnel avec ton adresse e-mail."
-        : "Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.";
+        ? t("auth.registerDesc")
+        : t("auth.resetDesc");
 
   return (
     <main className="login-page">
       <section className="container login-page-inner">
         <div className="login-card">
           <ProfileMark className="login-icon" />
-          <p className="section-kicker">Espace personnel</p>
-          <h1>{authenticated ? "Espace personnel" : title}</h1>
+          <p className="section-kicker">{t("auth.space")}</p>
+          <h1>{authenticated ? t("auth.space") : title}</h1>
           <p className="login-message">
             {authenticated
-              ? `Connecté en tant que ${signedInEmail}.`
+              ? t("auth.connectedAs", { email: signedInEmail })
               : description}
           </p>
 
@@ -179,7 +188,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
             <div className="auth-signed-in-actions">
               {role === "admin" && (
                 <Link className="button button-primary" href="/tableau-de-bord">
-                  Ouvrir le tableau de bord
+                  {t("auth.openDashboard")}
                 </Link>
               )}
               <button
@@ -188,30 +197,30 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                 disabled={busy}
                 onClick={handleLogout}
               >
-                {busy ? "Déconnexion…" : "Se déconnecter"}
+                {busy ? t("auth.loggingOut") : t("auth.logout")}
               </button>
-              <Link className="login-contact-link" href="/">Retour à l’accueil</Link>
+              <Link className="login-contact-link" href="/">{t("auth.backHome")}</Link>
             </div>
           ) : (
             <form className="auth-form" onSubmit={handleSubmit}>
               <label className="auth-field">
-                Adresse e-mail
+                {t("auth.emailLabel")}
                 <input
                   autoComplete="email"
                   name="email"
-                  placeholder="nom@exemple.com"
+                  placeholder={t("auth.emailPlaceholder")}
                   required
                   type="email"
                 />
               </label>
               {mode !== "reset" && (
                 <label className="auth-field">
-                  Mot de passe
+                  {t("auth.passwordLabel")}
                   <input
                     autoComplete={mode === "login" ? "current-password" : "new-password"}
                     minLength={mode === "register" ? 8 : undefined}
                     name="password"
-                    placeholder={mode === "register" ? "8 caractères minimum" : "Ton mot de passe"}
+                    placeholder={mode === "register" ? t("auth.passwordPlaceholderRegister") : t("auth.passwordPlaceholder")}
                     required
                     type="password"
                   />
@@ -219,12 +228,12 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               )}
               {mode === "register" && (
                 <label className="auth-field">
-                  Confirmer le mot de passe
+                  {t("auth.confirmLabel")}
                   <input
                     autoComplete="new-password"
                     minLength={8}
                     name="confirmPassword"
-                    placeholder="Confirme ton mot de passe"
+                    placeholder={t("auth.confirmPlaceholder")}
                     required
                     type="password"
                   />
@@ -232,29 +241,29 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               )}
               <button className="button button-primary" type="submit" disabled={busy}>
                 {busy
-                  ? "Patiente…"
+                  ? t("auth.wait")
                   : mode === "login"
-                    ? "Se connecter"
+                    ? t("auth.submitLogin")
                     : mode === "register"
-                      ? "Créer mon compte"
-                      : "Envoyer le lien"}
+                      ? t("auth.submitRegister")
+                      : t("auth.submitReset")}
               </button>
             </form>
           )}
 
           {!authenticated && (
-            <nav className="auth-links" aria-label="Options du compte">
+            <nav className="auth-links" aria-label={t("auth.accountOptions")}>
               {mode === "login" && (
                 <>
-                  <Link href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
-                  <p>Pas encore de compte ? <Link href="/inscription">Créer un compte</Link></p>
+                  <Link href="/mot-de-passe-oublie">{t("auth.forgot")}</Link>
+                  <p>{t("auth.noAccount")} <Link href="/inscription">{t("auth.createAccount")}</Link></p>
                 </>
               )}
               {mode === "register" && (
-                <p>Déjà un compte ? <Link href="/connexion">Se connecter</Link></p>
+                <p>{t("auth.hasAccount")} <Link href="/connexion">{t("auth.submitLogin")}</Link></p>
               )}
               {mode === "reset" && (
-                <Link href="/connexion">Retour à la connexion</Link>
+                <Link href="/connexion">{t("auth.backToLogin")}</Link>
               )}
             </nav>
           )}

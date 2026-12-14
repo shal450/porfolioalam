@@ -1,24 +1,35 @@
-const socialProfiles = [
+"use client";
+
+import { useT } from "../lib/i18n";
+import { siteMessages } from "../lib/messages/site";
+
+export type SocialProfile = {
+  name: "LinkedIn" | "Facebook" | "WhatsApp";
+  detailKey: string;
+  href: string;
+};
+
+const socialProfiles: SocialProfile[] = [
   {
     name: "LinkedIn",
-    detail: "Profil professionnel",
+    detailKey: "social.linkedin",
     href: "https://www.linkedin.com/in/shalom-alama-8607992a2/",
   },
   {
     name: "Facebook",
-    detail: "Page Facebook",
+    detailKey: "social.facebook",
     href: "https://web.facebook.com/profile.php?id=61595224898764&locale=fr_FR",
   },
   {
     name: "WhatsApp",
-    detail: "+237 659 506 244",
+    detailKey: "social.whatsapp",
     href: "https://wa.me/237659506244",
   },
-] as const;
+];
 
-type SocialName = (typeof socialProfiles)[number]["name"];
+const whatsappDetail = "+237 659 506 244";
 
-function SocialBrandIcon({ name }: { name: SocialName }) {
+function SocialBrandIcon({ name }: { name: SocialProfile["name"] }) {
   if (name === "LinkedIn") {
     return (
       <svg aria-hidden="true" className="social-brand-icon social-brand-linkedin" viewBox="0 0 24 24">
@@ -62,35 +73,38 @@ function SocialBrandIcon({ name }: { name: SocialName }) {
 }
 
 export default function SocialLinks({ className = "" }: { className?: string }) {
+  const t = useT(siteMessages);
+
   return (
-    <nav
-      aria-label="Réseaux sociaux"
-      className={`social-links ${className}`.trim()}
-    >
-      {socialProfiles.map((profile) => (
-        <a
-          aria-label={`${profile.name} — ${profile.detail}`}
-          className="social-link"
-          href={profile.href}
-          key={profile.name}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <SocialBrandIcon name={profile.name} />
-          <span className="social-link-name">{profile.name}</span>
-          <span className="social-link-detail">{profile.detail}</span>
-          <svg aria-hidden="true" className="social-external-icon" viewBox="0 0 24 24">
-            <path
-              d="M14 4h6v6m-1-5-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-      ))}
+    <nav aria-label={t("social.label")} className={`social-links ${className}`.trim()}>
+      {socialProfiles.map((profile) => {
+        const detail = profile.name === "WhatsApp" ? whatsappDetail : t(profile.detailKey);
+
+        return (
+          <a
+            aria-label={`${profile.name} — ${detail}`}
+            className="social-link"
+            href={profile.href}
+            key={profile.name}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <SocialBrandIcon name={profile.name} />
+            <span className="social-link-name">{profile.name}</span>
+            <span className="social-link-detail">{detail}</span>
+            <svg aria-hidden="true" className="social-external-icon" viewBox="0 0 24 24">
+              <path
+                d="M14 4h6v6m-1-5-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+        );
+      })}
     </nav>
   );
 }

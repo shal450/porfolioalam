@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { DesignProject } from "../lib/design-projects";
+import { projectMessages } from "../lib/messages/projects";
+import { useT } from "../lib/i18n";
 import DesignProjectArtwork from "./DesignProjectArtwork";
 import ProjectFilters, { type ProjectSortOrder } from "./ProjectFilters";
 
@@ -22,13 +24,14 @@ function ArrowIcon() {
   );
 }
 
-const designSortOptions = [
-  { value: "number", label: "Ordre d’ajout" },
-  { value: "title", label: "Titre" },
-  { value: "category", label: "Catégorie" },
-];
-
 export default function DesignGallery({ projects }: { projects: DesignProject[] }) {
+  const t = useT(projectMessages);
+  const designSortOptions = [
+    { value: "number", label: t("projects.sortAdded") },
+    { value: "title", label: t("projects.sortTitle") },
+    { value: "category", label: t("projects.sortCategory") },
+  ];
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("number");
@@ -75,7 +78,7 @@ export default function DesignGallery({ projects }: { projects: DesignProject[] 
             onSortChange={setSort}
             order={order}
             query={query}
-            searchPlaceholder="Rechercher un flyer, un logo, une affiche…"
+            searchPlaceholder={t("projects.searchDesign")}
             sort={sort}
             sortOptions={designSortOptions}
           />
@@ -88,7 +91,7 @@ export default function DesignGallery({ projects }: { projects: DesignProject[] 
 
               return (
                 <Link
-                  aria-label={`Voir le projet ${project.title}`}
+                  aria-label={t("projects.viewProjectAria", { title: project.title })}
                   className="project-card"
                   href={`/design/${project.slug}`}
                   key={project.id}
@@ -109,7 +112,7 @@ export default function DesignGallery({ projects }: { projects: DesignProject[] 
                     <span className="project-category">{project.description || project.category}</span>
                     <h3>{project.title}</h3>
                     <span className="project-more">
-                      Voir le projet <ArrowIcon />
+                      {t("projects.viewProject")} <ArrowIcon />
                     </span>
                   </div>
                 </Link>
@@ -119,8 +122,8 @@ export default function DesignGallery({ projects }: { projects: DesignProject[] 
         ) : (
           <p className="project-empty">
             {projects.length
-              ? "Aucun projet ne correspond à ta recherche."
-              : "Aucun projet à afficher pour le moment."}
+              ? t("projects.noDesignMatch")
+              : t("projects.noDesign")}
           </p>
         )}
       </div>

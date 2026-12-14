@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import type { ShowcaseProject } from "../lib/design-projects";
+import { projectMessages } from "../lib/messages/projects";
+import { useT } from "../lib/i18n";
 import ProjectFilters, { type ProjectSortOrder } from "./ProjectFilters";
 
 function ExternalIcon() {
@@ -35,12 +37,6 @@ function ImagesIcon() {
   );
 }
 
-const showcaseSortOptions = [
-  { value: "added", label: "Ordre d’ajout" },
-  { value: "title", label: "Titre" },
-  { value: "category", label: "Catégorie" },
-];
-
 export default function ProjectShowcase({
   projects,
   showFilters = false,
@@ -48,6 +44,13 @@ export default function ProjectShowcase({
   projects: ShowcaseProject[];
   showFilters?: boolean;
 }) {
+  const t = useT(projectMessages);
+  const showcaseSortOptions = [
+    { value: "added", label: t("projects.sortAdded") },
+    { value: "title", label: t("projects.sortTitle") },
+    { value: "category", label: t("projects.sortCategory") },
+  ];
+
   const [activeProject, setActiveProject] = useState<ShowcaseProject | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [query, setQuery] = useState("");
@@ -107,7 +110,7 @@ export default function ProjectShowcase({
             onSortChange={setSort}
             order={order}
             query={query}
-            searchPlaceholder="Rechercher une application…"
+            searchPlaceholder={t("projects.searchApplication")}
             sort={sort}
             sortOptions={showcaseSortOptions}
           />
@@ -136,7 +139,7 @@ export default function ProjectShowcase({
                     <span
                       className={`showcase-status${project.online ? " is-online" : ""}`}
                     >
-                      {project.online ? "En ligne" : "Hors ligne"}
+                      {project.online ? t("projects.online") : t("projects.offline")}
                     </span>
                   </div>
 
@@ -151,10 +154,10 @@ export default function ProjectShowcase({
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Voir <ExternalIcon />
+                          {t("projects.view")} <ExternalIcon />
                         </a>
                       ) : (
-                        <span className="showcase-action is-disabled">Lien à venir</span>
+                        <span className="showcase-action is-disabled">{t("projects.linkSoon")}</span>
                       )
                     ) : (
                       <button
@@ -162,7 +165,7 @@ export default function ProjectShowcase({
                         type="button"
                         onClick={() => openGallery(project)}
                       >
-                        Voir <ImagesIcon />
+                        {t("projects.view")} <ImagesIcon />
                       </button>
                     )}
                   </div>
@@ -173,8 +176,8 @@ export default function ProjectShowcase({
         ) : (
           <p className="showcase-empty">
             {projects.length
-              ? "Aucun projet ne correspond à ta recherche."
-              : "Les projets seront publiés prochainement. Revenez bientôt pour les découvrir."}
+              ? t("projects.noMatch")
+              : t("projects.comingSoon")}
           </p>
         )}
       </div>
@@ -200,7 +203,7 @@ export default function ProjectShowcase({
               <button
                 className="admin-dialog-close"
                 type="button"
-                aria-label="Fermer"
+                aria-label={t("projects.close")}
                 onClick={() => setActiveProject(null)}
               >
                 ×
@@ -219,7 +222,7 @@ export default function ProjectShowcase({
                   {galleryImages.length > 1 && (
                     <>
                       <button
-                        aria-label="Image précédente"
+                        aria-label={t("projects.prevImage")}
                         className="project-gallery-arrow project-gallery-arrow-previous"
                         type="button"
                         onClick={() =>
@@ -231,7 +234,7 @@ export default function ProjectShowcase({
                         ‹
                       </button>
                       <button
-                        aria-label="Image suivante"
+                        aria-label={t("projects.nextImage")}
                         className="project-gallery-arrow project-gallery-arrow-next"
                         type="button"
                         onClick={() => setActiveIndex((current) => (current + 1) % galleryImages.length)}
@@ -246,7 +249,7 @@ export default function ProjectShowcase({
                   <div className="project-gallery-thumbnails">
                     {galleryImages.map((image, index) => (
                       <button
-                        aria-label={`Afficher l’image ${index + 1}`}
+                        aria-label={t("projects.showImage", { index: index + 1 })}
                         aria-pressed={activeIndex === index}
                         className={`project-gallery-thumbnail${activeIndex === index ? " is-active" : ""}`}
                         key={`${image.src}-${index}`}
@@ -260,7 +263,7 @@ export default function ProjectShowcase({
                 )}
               </div>
             ) : (
-              <p className="showcase-empty">Aucune image n’a encore été ajoutée à ce projet.</p>
+              <p className="showcase-empty">{t("projects.noImage")}</p>
             )}
           </div>
         </div>

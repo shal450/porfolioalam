@@ -1,38 +1,41 @@
+"use client";
+
 import Link from "next/link";
 import ContactForm from "../../components/ContactForm";
 import SocialLinks from "../../components/SocialLinks";
 import SubpageHero from "../../components/SubpageHero";
+import { useT } from "../../lib/i18n";
+import { siteMessages } from "../../lib/messages/site";
+import { contactMessages } from "../../lib/messages/contact";
 
 export default function ContactPage() {
+  const t = useT(siteMessages);
+  const tc = useT(contactMessages);
+
   return (
     <main className="portfolio-page">
-      <SubpageHero label="Contact" />
+      <SubpageHero label={t("page.contact")} />
 
       <section className="contact section contact-route">
         <div className="container contact-grid">
           <div className="contact-copy">
-            <p className="section-kicker">Échangeons</p>
-            <h1>Parlons de<br /><span>votre projet.</span></h1>
-            <p>
-              Une question, une collaboration ou une opportunité ? Décrivez
-              votre besoin à l’aide du formulaire.
-            </p>
+            <p className="section-kicker">{tc("contactPage.kicker")}</p>
+            <h1>{tc("contactPage.titleLine1")}<br /><span>{tc("contactPage.titleLine2")}</span></h1>
+            <p>{tc("contactPage.intro")}</p>
             <div className="contact-brief">
-              <h2>Pour préparer votre message</h2>
+              <h2>{tc("contactPage.briefTitle")}</h2>
               <ul>
-                <li>Le besoin ou le problème à résoudre</li>
-                <li>Le résultat que vous souhaitez obtenir</li>
-                <li>Les détails utiles sur votre projet</li>
+                <li>{tc("contactPage.briefItem1")}</li>
+                <li>{tc("contactPage.briefItem2")}</li>
+                <li>{tc("contactPage.briefItem3")}</li>
               </ul>
             </div>
             <div className="contact-socials">
-              <h2>Retrouvez-moi aussi sur</h2>
+              <h2>{tc("contactPage.socialsTitle")}</h2>
               <SocialLinks className="social-links-contact" />
             </div>
-            <p className="contact-demo-note">
-              Formulaire de démonstration : aucun message n’est envoyé pour le moment.
-            </p>
-            <Link className="contact-back-link" href="/">Retour à l’accueil</Link>
+            <p className="contact-demo-note">{tc("contactPage.demoNote")}</p>
+            <Link className="contact-back-link" href="/">{tc("contactPage.backHome")}</Link>
           </div>
           <ContactForm showHeader />
         </div>

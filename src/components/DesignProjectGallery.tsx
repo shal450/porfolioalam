@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { DesignProject, ProjectImage } from "../lib/design-projects";
+import { projectMessages } from "../lib/messages/projects";
+import { useT } from "../lib/i18n";
 import DesignProjectArtwork from "./DesignProjectArtwork";
 
 function ArrowIcon({ direction }: { direction: "previous" | "next" }) {
@@ -31,6 +33,8 @@ function GalleryImage({
   project: DesignProject;
   detail?: boolean;
 }) {
+  const t = useT(projectMessages);
+
   if (image.src) {
     return (
       <Image
@@ -49,12 +53,13 @@ function GalleryImage({
       aria-hidden="true"
     >
       <DesignProjectArtwork project={project} detail={detail} />
-      {detail && <span className="project-gallery-placeholder-label">Aperçu temporaire</span>}
+      {detail && <span className="project-gallery-placeholder-label">{t("projects.temporaryArtwork")}</span>}
     </div>
   );
 }
 
 export default function DesignProjectGallery({ project }: { project: DesignProject }) {
+  const t = useT(projectMessages);
   const images = project.images.length
     ? project.images
     : [{ src: "", alt: project.title, variant: "main" as const }];
@@ -73,7 +78,7 @@ export default function DesignProjectGallery({ project }: { project: DesignProje
         {images.length > 1 && (
           <>
             <button
-              aria-label="Image précédente"
+              aria-label={t("projects.prevImage")}
               className="project-gallery-arrow project-gallery-arrow-previous"
               onClick={() => showImage(-1)}
               type="button"
@@ -81,7 +86,7 @@ export default function DesignProjectGallery({ project }: { project: DesignProje
               <ArrowIcon direction="previous" />
             </button>
             <button
-              aria-label="Image suivante"
+              aria-label={t("projects.nextImage")}
               className="project-gallery-arrow project-gallery-arrow-next"
               onClick={() => showImage(1)}
               type="button"
@@ -93,10 +98,10 @@ export default function DesignProjectGallery({ project }: { project: DesignProje
       </div>
 
       {images.length > 1 && (
-        <div className="project-gallery-thumbnails" aria-label="Images du projet">
+        <div className="project-gallery-thumbnails" aria-label={t("projects.imageGalleryAria")}>
           {images.map((image, index) => (
             <button
-              aria-label={`Afficher l’image ${index + 1} : ${image.alt}`}
+              aria-label={t("projects.showImageAria", { index: index + 1, alt: image.alt })}
               aria-pressed={safeIndex === index}
               className={`project-gallery-thumbnail${safeIndex === index ? " is-active" : ""}`}
               key={`${image.alt}-${index}`}

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
+import { useT } from "../lib/i18n";
+import { siteMessages } from "../lib/messages/site";
 import ActiveNavLink from "./ActiveNavLink";
 
 type TabIconName = "home" | "user" | "palette" | "app" | "globe" | "mail";
@@ -68,13 +70,13 @@ function TabIcon({ name }: { name: TabIconName }) {
   }
 }
 
-const tabItems: { label: string; href: string; icon: TabIconName }[] = [
-  { label: "Accueil", href: "/", icon: "home" },
-  { label: "À propos", href: "/a-propos", icon: "user" },
-  { label: "Design", href: "/design", icon: "palette" },
-  { label: "Application", href: "/application", icon: "app" },
-  { label: "Site web", href: "/site-web", icon: "globe" },
-  { label: "Contact", href: "/contact", icon: "mail" },
+const tabItems: { key: string; href: string; icon: TabIconName }[] = [
+  { key: "nav.home", href: "/", icon: "home" },
+  { key: "nav.about", href: "/a-propos", icon: "user" },
+  { key: "nav.design", href: "/design", icon: "palette" },
+  { key: "nav.application", href: "/application", icon: "app" },
+  { key: "nav.website", href: "/site-web", icon: "globe" },
+  { key: "nav.contact", href: "/contact", icon: "mail" },
 ];
 
 function TabContent({ icon, label }: { icon: TabIconName; label: string }) {
@@ -87,19 +89,21 @@ function TabContent({ icon, label }: { icon: TabIconName; label: string }) {
 }
 
 export default function MobileTabBar() {
+  const t = useT(siteMessages);
+
   return (
-    <nav className="mobile-tabbar" aria-label="Navigation mobile">
+    <nav className="mobile-tabbar" aria-label={t("nav.mobile")}>
       {tabItems.map((item) => (
         <Suspense
           key={item.href}
           fallback={
             <Link className="tab-item" href={item.href}>
-              <TabContent icon={item.icon} label={item.label} />
+              <TabContent icon={item.icon} label={t(item.key)} />
             </Link>
           }
         >
           <ActiveNavLink className="tab-item" href={item.href}>
-            <TabContent icon={item.icon} label={item.label} />
+            <TabContent icon={item.icon} label={t(item.key)} />
           </ActiveNavLink>
         </Suspense>
       ))}
